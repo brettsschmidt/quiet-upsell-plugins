@@ -5,7 +5,7 @@
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "quiet-upsell": {
-      "httpUrl": "https://quiet-upsell.brettsschmidt.workers.dev/api/mcp"
+      "httpUrl": "https://quietupsell.com/api/mcp"
     }
   }
 }

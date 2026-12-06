@@ -1,6 +1,6 @@
 # Quiet Upsell Plugins
 
-Official AI assistant plugins and extensions for [Quiet Upsell](https://quiet-upsell.brettsschmidt.workers.dev/mcp)—connecting **Google Antigravity**, **Gemini CLI**, and **Claude / Claude Code** to the Quiet Upsell remote MCP server (`https://quiet-upsell.brettsschmidt.workers.dev/api/mcp`) with OAuth 2.1 + PKCE.
+Official AI assistant plugins and extensions for [Quiet Upsell](https://quietupsell.com/mcp)—connecting **Google Antigravity**, **Gemini CLI**, and **Claude / Claude Code** to the Quiet Upsell remote MCP server (`https://quietupsell.com/api/mcp`) with OAuth 2.1 + PKCE.
 
 ## Repository Layout
 
@@ -9,6 +9,7 @@ Shared skills and rules are authored once at the repository root and synced into
 ```text
 .
 ├── gemini-extension.json          # Gemini CLI extension manifest (root required for gallery crawler)
+├── server.json                    # Official MCP Registry manifest (registry.modelcontextprotocol.io)
 ├── GEMINI.md                      # Shared Quiet Upsell rules (Gemini CLI context file)
 ├── skills/quiet-upsell/SKILL.md   # Canonical Agent Skill (synced into all bundles)
 ├── .claude-plugin/
@@ -36,7 +37,7 @@ gemini extensions install https://github.com/brettsschmidt/quiet-upsell-plugins
 Then run `/mcp` to complete OAuth sign-in.
 
 ### Claude (Web & Desktop)
-Add `https://quiet-upsell.brettsschmidt.workers.dev/api/mcp` under **Customize → Connectors → Add custom connector** (or install from the official Claude Directory once published).
+Add `https://quietupsell.com/api/mcp` under **Customize → Connectors → Add custom connector** (or install from the official Claude Directory once published).
 
 ### Google Antigravity
 ```bash
@@ -47,11 +48,14 @@ agy plugin install ./quiet-upsell-plugins/plugins/antigravity
 
 ## Marketplace Submission Checklist
 
-- **Gemini CLI Extensions Gallery:** Add the GitHub repository topic `gemini-cli-extension` in the **About** sidebar. The gallery crawler validates root `gemini-extension.json` daily and lists it automatically at https://geminicli.com/extensions/browse/.
+- **Gemini CLI Extensions Gallery:** The GitHub repository topic `gemini-cli-extension` is enabled. Once merged to `main`, the gallery crawler validates root `gemini-extension.json` daily and lists it automatically at https://geminicli.com/extensions/browse/.
+- **Official MCP Registry (feeds GitHub MCP Registry, VS Code, & downstream directories):** Publish `server.json` via `mcp-publisher publish server.json` (authenticates via GitHub for the `io.github.brettsschmidt/` namespace).
 - **Claude Official Directory:** Submit at https://claude.ai/directory/manage as:
-  1. A **Remote MCP Connector** pointing to `https://quiet-upsell.brettsschmidt.workers.dev/api/mcp` (or custom production domain once cut over), and/or
+  1. A **Remote MCP Connector** pointing to `https://quietupsell.com/api/mcp`, and/or
   2. A **Plugin Bundle** pointing to this repository's `plugins/claude` folder.
+- **ChatGPT Apps / Plugins Directory:** Submit via the OpenAI Developer Portal (`https://platform.openai.com/plugins`) using verified org identity, `https://quietupsell.com/api/mcp` with OAuth 2.1, privacy/terms URLs, and a reviewer test account.
 - **Google Antigravity Marketplace:** Run `agy plugin validate --strict ./plugins/antigravity` and submit `plugins/antigravity` via the partner intake form at https://antigravity.google/docs/plugins.
+- **Community Directories:** Submit `https://quietupsell.com/api/mcp` and this repo to Smithery (`https://smithery.ai`), Glama (`https://glama.ai/mcp/servers`), Cursor Directory (`https://cursor.directory`), and PulseMCP (`https://pulsemcp.com`).
 
 ## Maintaining & Validating
 

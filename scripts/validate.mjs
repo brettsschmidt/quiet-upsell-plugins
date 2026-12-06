@@ -133,19 +133,32 @@ assertExists("plugins/claude/README.md");
 assertExists("plugins/claude/LICENSE");
 assertExists("plugins/claude/skills/quiet-upsell/SKILL.md");
 
-// 4. Cross-platform MCP URL and version consistency check
+// 4. Validate Official MCP Registry manifest (server.json)
+const mcpRegistry = readJson("server.json");
+if (mcpRegistry) {
+  if (typeof mcpRegistry.name !== "string" || !mcpRegistry.name.includes("/")) {
+    fail("server.json: `name` must be reverse-DNS namespaced (e.g., io.github.<user>/<server>)");
+  }
+  const remote = mcpRegistry.remotes?.find((r) => r.type === "streamable-http");
+  if (!remote?.url) {
+    fail("server.json: expected a streamable-http entry in `remotes`");
+  }
+}
+
+// 5. Cross-platform MCP URL and version consistency check
 const urls = new Set(
   [
     gemini?.mcpServers?.["quiet-upsell"]?.httpUrl,
     agyMcp?.mcpServers?.["quiet-upsell"]?.url,
     claudeMcp?.mcpServers?.["quiet-upsell"]?.url,
+    mcpRegistry?.remotes?.find((r) => r.type === "streamable-http")?.url,
   ].filter(Boolean),
 );
 if (urls.size !== 1) {
   fail(`MCP server URL mismatch across manifests: ${[...urls].join(", ")}`);
 }
 
-const versions = new Set([gemini?.version, agy?.version, claudePlugin?.version].filter(Boolean));
+const versions = new Set([gemini?.version, agy?.version, claudePlugin?.version, mcpRegistry?.version].filter(Boolean));
 if (versions.size !== 1) {
   fail(`Version mismatch across manifests: ${[...versions].join(", ")}`);
 }

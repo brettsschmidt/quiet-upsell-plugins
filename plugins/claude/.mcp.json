@@ -2,7 +2,7 @@
   "mcpServers": {
     "quiet-upsell": {
       "type": "http",
-      "url": "https://quiet-upsell.brettsschmidt.workers.dev/api/mcp"
+      "url": "https://quietupsell.com/api/mcp"
     }
   }
 }
