@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "quiet-upsell": {
+      "url": "https://quietupsell.com/api/mcp"
+    }
+  }
+}

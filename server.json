@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.brettsschmidt/quiet-upsell",
+  "title": "Quiet Upsell",
+  "description": "Manage rotating email image links, AI-generated banners, and open analytics with Quiet Upsell.",
+  "version": "1.0.0",
+  "websiteUrl": "https://quietupsell.com/mcp",
+  "icons": [
+    {
+      "src": "https://quietupsell.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/brettsschmidt/quiet-upsell-plugins",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://quietupsell.com/api/mcp"
+    }
+  ]
+}

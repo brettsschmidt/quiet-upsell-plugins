@@ -1,0 +1,11 @@
+{
+  "name": "quiet-upsell",
+  "version": "1.0.0",
+  "description": "Manage Quiet Upsell rotating email image links, AI-generated email banners, open analytics, and plan limits.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "quiet-upsell": {
+      "httpUrl": "https://quietupsell.com/api/mcp"
+    }
+  }
+}
