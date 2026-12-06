@@ -1,2 +1,70 @@
-# quiet-upsell-plugins
-MCP plugins for Quiet Upsell usage
+# Quiet Upsell Plugins
+
+Official AI assistant plugins and extensions for [Quiet Upsell](https://quiet-upsell.brettsschmidt.workers.dev/mcp)—connecting **Google Antigravity**, **Gemini CLI**, and **Claude / Claude Code** to the Quiet Upsell remote MCP server (`https://quiet-upsell.brettsschmidt.workers.dev/api/mcp`) with OAuth 2.1 + PKCE.
+
+## Repository Layout
+
+Shared skills and rules are authored once at the repository root and synced into clean, standalone per-platform bundles so every ecosystem's strict validator passes without foreign-file conflicts:
+
+```text
+.
+├── gemini-extension.json          # Gemini CLI extension manifest (root required for gallery crawler)
+├── GEMINI.md                      # Shared Quiet Upsell rules (Gemini CLI context file)
+├── skills/quiet-upsell/SKILL.md   # Canonical Agent Skill (synced into all bundles)
+├── .claude-plugin/
+│   └── marketplace.json           # Self-hosted Claude Code marketplace index
+├── plugins/
+│   ├── antigravity/               # Google Antigravity plugin bundle (plugin.json, mcp_config.json, logo, rules, skill)
+│   └── claude/                    # Claude Directory & Claude Code plugin bundle (.claude-plugin/plugin.json, .mcp.json, skill)
+└── scripts/
+    ├── sync-shared.mjs            # Syncs shared SKILL.md, rules, and LICENSE across bundles
+    └── validate.mjs               # Validates all manifests, URLs, assets, and shared-file sync
+```
+
+## Install
+
+### Gemini CLI
+```bash
+gemini extensions install https://github.com/brettsschmidt/quiet-upsell-plugins
+```
+
+### Claude Code
+```bash
+/plugin marketplace add brettsschmidt/quiet-upsell-plugins
+/plugin install quiet-upsell@quiet-upsell-plugins
+```
+Then run `/mcp` to complete OAuth sign-in.
+
+### Claude (Web & Desktop)
+Add `https://quiet-upsell.brettsschmidt.workers.dev/api/mcp` under **Customize → Connectors → Add custom connector** (or install from the official Claude Directory once published).
+
+### Google Antigravity
+```bash
+git clone https://github.com/brettsschmidt/quiet-upsell-plugins.git
+agy plugin validate --strict ./quiet-upsell-plugins/plugins/antigravity
+agy plugin install ./quiet-upsell-plugins/plugins/antigravity
+```
+
+## Marketplace Submission Checklist
+
+- **Gemini CLI Extensions Gallery:** Add the GitHub repository topic `gemini-cli-extension` in the **About** sidebar. The gallery crawler validates root `gemini-extension.json` daily and lists it automatically at https://geminicli.com/extensions/browse/.
+- **Claude Official Directory:** Submit at https://claude.ai/directory/manage as:
+  1. A **Remote MCP Connector** pointing to `https://quiet-upsell.brettsschmidt.workers.dev/api/mcp` (or custom production domain once cut over), and/or
+  2. A **Plugin Bundle** pointing to this repository's `plugins/claude` folder.
+- **Google Antigravity Marketplace:** Run `agy plugin validate --strict ./plugins/antigravity` and submit `plugins/antigravity` via the partner intake form at https://antigravity.google/docs/plugins.
+
+## Maintaining & Validating
+
+Edit canonical files at the repository root (`skills/quiet-upsell/SKILL.md`, `GEMINI.md`, `LICENSE`), then sync and validate:
+
+```bash
+node scripts/sync-shared.mjs
+node scripts/validate.mjs
+claude plugin validate --strict .
+claude plugin validate --strict ./plugins/claude
+gemini extensions validate .
+```
+
+## License
+
+[MIT](LICENSE)
