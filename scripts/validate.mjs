@@ -136,12 +136,22 @@ assertExists("plugins/claude/skills/quiet-upsell/SKILL.md");
 // 4. Validate Official MCP Registry manifest (server.json)
 const mcpRegistry = readJson("server.json");
 if (mcpRegistry) {
-  if (typeof mcpRegistry.name !== "string" || !mcpRegistry.name.includes("/")) {
-    fail("server.json: `name` must be reverse-DNS namespaced (e.g., io.github.<user>/<server>)");
+  if (typeof mcpRegistry.name !== "string" || !/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/.test(mcpRegistry.name)) {
+    fail("server.json: `name` must match reverse-DNS format (e.g., io.github.<user>/<server>)");
+  }
+  if (typeof mcpRegistry.description !== "string" || mcpRegistry.description.length === 0 || mcpRegistry.description.length > 100) {
+    fail("server.json: `description` is required and must be <= 100 characters per official MCP schema");
   }
   const remote = mcpRegistry.remotes?.find((r) => r.type === "streamable-http");
   if (!remote?.url) {
     fail("server.json: expected a streamable-http entry in `remotes`");
+  }
+  if (Array.isArray(mcpRegistry.icons)) {
+    for (const icon of mcpRegistry.icons) {
+      if (typeof icon.src !== "string" || !icon.src.startsWith("https://")) {
+        fail("server.json: icon `src` must be an https:// URL");
+      }
+    }
   }
 }
 

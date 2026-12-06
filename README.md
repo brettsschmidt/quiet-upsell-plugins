@@ -10,6 +10,7 @@ Shared skills and rules are authored once at the repository root and synced into
 .
 ├── gemini-extension.json          # Gemini CLI extension manifest (root required for gallery crawler)
 ├── server.json                    # Official MCP Registry manifest (registry.modelcontextprotocol.io)
+├── CATALOGS.md                    # Copy-paste submission kit for all marketplaces & community catalogs
 ├── GEMINI.md                      # Shared Quiet Upsell rules (Gemini CLI context file)
 ├── skills/quiet-upsell/SKILL.md   # Canonical Agent Skill (synced into all bundles)
 ├── .claude-plugin/
@@ -48,14 +49,14 @@ agy plugin install ./quiet-upsell-plugins/plugins/antigravity
 
 ## Marketplace Submission Checklist
 
-- **Gemini CLI Extensions Gallery:** The GitHub repository topic `gemini-cli-extension` is enabled. Once merged to `main`, the gallery crawler validates root `gemini-extension.json` daily and lists it automatically at https://geminicli.com/extensions/browse/.
-- **Official MCP Registry (feeds GitHub MCP Registry, VS Code, & downstream directories):** Publish `server.json` via `mcp-publisher publish server.json` (authenticates via GitHub for the `io.github.brettsschmidt/` namespace).
-- **Claude Official Directory:** Submit at https://claude.ai/directory/manage as:
-  1. A **Remote MCP Connector** pointing to `https://quietupsell.com/api/mcp`, and/or
-  2. A **Plugin Bundle** pointing to this repository's `plugins/claude` folder.
-- **ChatGPT Apps / Plugins Directory:** Submit via the OpenAI Developer Portal (`https://platform.openai.com/plugins`) using verified org identity, `https://quietupsell.com/api/mcp` with OAuth 2.1, privacy/terms URLs, and a reviewer test account.
-- **Google Antigravity Marketplace:** Run `agy plugin validate --strict ./plugins/antigravity` and submit `plugins/antigravity` via the partner intake form at https://antigravity.google/docs/plugins.
-- **Community Directories:** Submit `https://quietupsell.com/api/mcp` and this repo to Smithery (`https://smithery.ai`), Glama (`https://glama.ai/mcp/servers`), Cursor Directory (`https://cursor.directory`), and PulseMCP (`https://pulsemcp.com`).
+See [CATALOGS.md](CATALOGS.md) for ready-to-paste descriptions, configs, and PR snippets for every directory:
+
+- **Gemini CLI Extensions Gallery:** GitHub topic `gemini-cli-extension` is enabled. Once merged to `main`, root `gemini-extension.json` is auto-indexed daily at https://geminicli.com/extensions/browse/.
+- **Official MCP Registry (feeds GitHub MCP Registry, VS Code, Glama, PulseMCP, `mcp.directory`):** Automated via [`.github/workflows/publish-mcp.yml`](.github/workflows/publish-mcp.yml) (trigger via **Actions → Run workflow** or push tag `v1.0.0`), or run `mcp-publisher publish` manually.
+- **Claude Official Directory:** Submit at https://claude.ai/directory/manage as a **Remote MCP Connector** (`https://quietupsell.com/api/mcp`) and/or **Plugin Bundle** (`plugins/claude`).
+- **ChatGPT Apps / Plugins Directory:** Submit at https://platform.openai.com/plugins with verified org identity, `https://quietupsell.com/api/mcp` (OAuth 2.1), privacy/terms URLs, and a reviewer test account.
+- **Google Antigravity Marketplace:** Run `agy plugin validate --strict ./plugins/antigravity` and submit `plugins/antigravity` via https://antigravity.google/docs/plugins.
+- **Community Catalogs:** Submit to Smithery (`https://smithery.ai`), `mcp.so`, `cursor.directory`, and `awesome-mcp-servers` using the snippets in [CATALOGS.md](CATALOGS.md).
 
 ## Maintaining & Validating
 
