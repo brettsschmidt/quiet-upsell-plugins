@@ -7,22 +7,40 @@ Ready-to-use metadata and submission instructions for listing **Quiet Upsell** a
 | Field | Value |
 | :--- | :--- |
 | **Name** | Quiet Upsell |
-| **Short Description (<= 100 chars)** | Manage rotating email image links, AI-generated banners, and open analytics with Quiet Upsell. |
-| **Remote MCP Endpoint (Streamable HTTP)** | `https://quietupsell.com/api/mcp` |
-| **Authentication** | OAuth 2.1 with PKCE (RFC 9728 Protected Resource Metadata + Dynamic Client Registration) |
+| **Short Description (<= 30 chars, OpenAI)** | `Rotating email image banners` |
+| **Short Description (<= 100 chars, MCP Registry)** | `Manage rotating email image links, brand kits, AI banners, and open analytics with Quiet Upsell.` |
+| **Remote MCP Endpoint (Full)** | `https://quietupsell.com/api/mcp` |
+| **Remote MCP Endpoint (ChatGPT & Codex)** | `https://quietupsell.com/api/mcp/chatgpt` (curated 26-tool set, OpenAI §5.1 compliant) |
+| **Authentication** | OAuth 2.1 with PKCE + OIDC (`/.well-known/openid-configuration`, `/oauth/userinfo`, CIMD & DCR) |
 | **Homepage / Setup Docs** | `https://quietupsell.com/mcp` |
+| **Support** | `https://quietupsell.com/contact` |
 | **Privacy Policy** | `https://quietupsell.com/privacy` |
 | **Terms of Service** | `https://quietupsell.com/terms` |
 | **Icon (SVG)** | `https://quietupsell.com/icon.svg` |
 | **Plugins Repo** | `https://github.com/brettsschmidt/quiet-upsell-plugins` |
-| **Tool Annotations** | All 17 tools in `quiet-upsell` declare `readOnlyHint`, `destructiveHint`, and `openWorldHint` |
+| **Tool Annotations** | Every MCP tool explicitly sets boolean `readOnlyHint`, `destructiveHint`, and `openWorldHint` |
 
 ---
 
-## 1. Official MCP Registry (`registry.modelcontextprotocol.io`)
+## 1. ChatGPT & Codex Plugin Directory (OpenAI)
+- **Portal:** https://platform.openai.com/plugins
+- **Bundle path:** `plugins/openai` (portable Agent Plugins 1.1.0 `plugin.json` + `mcp.json` + `skills/` + `assets/`)
+- **Repo marketplace (Codex / ChatGPT Desktop):** `.agents/plugins/marketplace.json`
+- **Build upload-ready `.zip`:**
+  ```bash
+  node scripts/sync-shared.mjs
+  node scripts/validate.mjs
+  node scripts/pack-openai.mjs
+  # Upload dist/quiet-upsell-chatgpt-plugin.zip
+  ```
+- **Full step-by-step guide, 5 positive / 3 negative test cases, and 26-tool annotation justification table:** See [`CHATGPT_SUBMISSION.md`](CHATGPT_SUBMISSION.md).
+
+---
+
+## 2. Official MCP Registry (`registry.modelcontextprotocol.io`)
 Publishing here automatically feeds downstream catalogs including **GitHub MCP Registry**, **VS Code / Copilot**, **Glama**, **PulseMCP**, and **mcp.directory**.
 
-- **Automated via GitHub Actions (recommended):** Merge to `main` and trigger **Actions → Publish to Official MCP Registry** (or push a `v*` tag such as `v1.0.0`). Uses `github-oidc` with zero stored secrets.
+- **Automated via GitHub Actions (recommended):** Merge to `main` and trigger **Actions → Publish to Official MCP Registry** (or push a `v*` tag such as `v1.1.0`). Uses `github-oidc` with zero stored secrets.
 - **Manual CLI:**
   ```bash
   # Authenticate via GitHub (for io.github.brettsschmidt/quiet-upsell)
@@ -33,17 +51,11 @@ Publishing here automatically feeds downstream catalogs including **GitHub MCP R
 
 ---
 
-## 2. Claude Official Directory (Web, Desktop, Mobile, Cowork, Claude Code)
+## 3. Claude Official Directory (Web, Desktop, Mobile, Cowork, Claude Code)
 - **Portal:** https://claude.ai/directory/manage
 - **Submit both tracks:**
-  1. **Remote MCP Connector:** `https://quietupsell.com/api/mcp` (OAuth 2.1, all 17 tools already annotated with `readOnlyHint` / `destructiveHint`).
+  1. **Remote MCP Connector:** `https://quietupsell.com/api/mcp` (OAuth 2.1 + PKCE, all tools annotated with explicit `readOnlyHint` / `destructiveHint` / `openWorldHint`).
   2. **Plugin Bundle:** Connect `brettsschmidt/quiet-upsell-plugins` and select subfolder `plugins/claude`.
-
----
-
-## 3. ChatGPT Apps / Plugins Directory
-- **Portal:** https://platform.openai.com/plugins
-- **Requirements:** Verified OpenAI organization identity, public HTTPS MCP URL (`https://quietupsell.com/api/mcp`), OAuth 2.1 settings, Privacy Policy (`https://quietupsell.com/privacy`), Terms (`https://quietupsell.com/terms`), support contact, and a non-MFA reviewer test account with sample data.
 
 ---
 
@@ -69,7 +81,7 @@ Publishing here automatically feeds downstream catalogs including **GitHub MCP R
 Submit a PR adding the entry below under the **Marketing** or **Communication / Productivity** section of `punkpeye/awesome-mcp-servers` (and `modelcontextprotocol/servers` community list where applicable):
 
 ```markdown
-- [Quiet Upsell](https://quietupsell.com/mcp) ([plugins](https://github.com/brettsschmidt/quiet-upsell-plugins)) - Remote MCP server (OAuth 2.1) for managing rotating email image links, generating/refining AI email banners, and checking open analytics.
+- [Quiet Upsell](https://quietupsell.com/mcp) ([plugins](https://github.com/brettsschmidt/quiet-upsell-plugins)) - Remote MCP server (OAuth 2.1) for managing rotating email image links, brand kits, AI email banners, and open/click analytics.
 ```
 
 ### `mcp.so`

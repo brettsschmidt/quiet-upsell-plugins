@@ -10,7 +10,11 @@ const syncPairs = [
   ["skills/quiet-upsell/SKILL.md", "plugins/antigravity/skills/quiet-upsell/SKILL.md"],
   ["skills/quiet-upsell/SKILL.md", "plugins/claude/skills/quiet-upsell/SKILL.md"],
   ["GEMINI.md", "plugins/antigravity/rules/AGENTS.md"],
+  ["assets/logo.svg", "plugins/antigravity/assets/logo.svg"],
+  ["assets/logo.svg", "plugins/openai/assets/logo.svg"],
+  ["assets/logo.svg", "plugins/openai/assets/icon.svg"],
   ["LICENSE", "plugins/claude/LICENSE"],
+  ["LICENSE", "plugins/openai/LICENSE"],
 ];
 
 let drifted = false;

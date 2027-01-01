@@ -1,13 +1,15 @@
 {
   "name": "quiet-upsell",
-  "version": "1.0.0",
-  "description": "Manage Quiet Upsell rotating email image links, AI-generated banners, open analytics, and plan settings via MCP.",
+  "version": "1.1.0",
+  "description": "Manage Quiet Upsell rotating email image links, brand kits, AI-generated banners, and open analytics via MCP.",
   "author": {
     "name": "Brett Schmidt",
     "url": "https://github.com/brettsschmidt"
   },
   "homepage": "https://quietupsell.com/mcp",
   "repository": "https://github.com/brettsschmidt/quiet-upsell-plugins",
+  "privacyPolicyUrl": "https://quietupsell.com/privacy",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "quiet-upsell",
@@ -15,6 +17,7 @@
     "banners",
     "marketing",
     "image-rotation",
+    "analytics",
     "mcp"
   ]
 }

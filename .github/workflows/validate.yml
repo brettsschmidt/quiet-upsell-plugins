@@ -20,3 +20,6 @@ jobs:
 
       - name: Validate plugin manifests and bundles
         run: node scripts/validate.mjs
+
+      - name: Verify ChatGPT / Codex plugin ZIP packaging
+        run: node scripts/pack-openai.mjs --check

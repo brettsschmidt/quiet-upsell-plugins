@@ -1,8 +1,8 @@
 {
   "name": "quiet-upsell",
   "displayName": "Quiet Upsell",
-  "description": "Manage Quiet Upsell rotating email image links, AI-generated banners, open analytics, and subscription settings via MCP.",
-  "version": "1.0.0",
+  "description": "Manage Quiet Upsell rotating email image links, brand kits, AI-generated banners, and open analytics via MCP.",
+  "version": "1.1.0",
   "author": {
     "name": "Brett Schmidt",
     "url": "https://github.com/brettsschmidt"
@@ -12,7 +12,7 @@
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Create a rotating image link for my weekly newsletter and generate 3 promo banners",
-    "Show open counts and per-image serve stats for all my Quiet Upsell links",
-    "Check my Quiet Upsell plan limits and remaining monthly AI image allowance"
+    "Show open counts and top-performing images across all my Quiet Upsell links",
+    "Scan my website to build a brand kit and check my remaining monthly AI image credits"
   ]
 }
