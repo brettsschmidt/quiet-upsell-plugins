@@ -14,6 +14,7 @@ Shared skills, rules, and branding assets are authored once at the repository ro
 ├── CATALOGS.md                    # Submission kit for all marketplaces & community catalogs
 ├── CHATGPT_SUBMISSION.md          # Complete OpenAI portal checklist, test cases & annotation table
 ├── GEMINI.md                      # Shared Quiet Upsell rules (Gemini CLI context file)
+├── ZOHO_MCP.md                    # Zoho Zia Agent Studio & Zoho MCP pairing guide
 ├── skills/quiet-upsell/SKILL.md   # Canonical Agent Skill (synced into Antigravity & Claude)
 ├── .agents/plugins/
 │   └── marketplace.json           # Codex / ChatGPT Desktop repo marketplace index
@@ -63,6 +64,11 @@ git clone https://github.com/brettsschmidt/quiet-upsell-plugins.git
 agy plugin validate --strict ./quiet-upsell-plugins/plugins/antigravity
 agy plugin install ./quiet-upsell-plugins/plugins/antigravity
 ```
+
+### Zoho (Zia Agent Studio & Zoho MCP)
+- **Zoho Zia Agent Studio:** Add Quiet Upsell's hosted remote MCP server (`https://quietupsell.com/api/mcp`, OAuth 2.1 + PKCE) under **Zia Agent Studio → Tools → MCP Servers** (subject to regional DC availability).
+- **Zoho MCP (`mcp.zoho.com`) Pairing:** Connect Quiet Upsell MCP alongside Zoho's official MCP server (`https://mcp.zoho.com`) in Claude, ChatGPT/Codex, Gemini CLI, or Google Antigravity to manage rotating banners across Zoho Mail, Zoho CRM, Zoho Desk, and Zoho Books/Invoice/Billing/Commerce/Bookings email notifications.
+- See [ZOHO_MCP.md](ZOHO_MCP.md) for step-by-step setup, example prompts, cross-app workflows, and Zoho-specific guardrails (including Zoho Campaigns re-hosting and email-body-only PDF caveats).
 
 ## Marketplace Submission Checklist
 
