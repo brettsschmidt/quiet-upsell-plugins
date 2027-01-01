@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "quiet-upsell": {
+      "type": "streamable-http",
+      "url": "https://quietupsell.com/api/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://quietupsell.com/oauth/authorize",
+            "tokenUrl": "https://quietupsell.com/oauth/token",
+            "authorizationServerBase": "https://quietupsell.com",
+            "resource": "https://quietupsell.com/api/mcp/chatgpt",
+            "client": {
+              "mode": "cimd"
+            },
+            "oidcEnabled": true,
+            "oidcConfigurationUrl": "https://quietupsell.com/.well-known/openid-configuration",
+            "oidcUserinfoEndpoint": "https://quietupsell.com/oauth/userinfo",
+            "oidcScopesSupported": [
+              "openid",
+              "email",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

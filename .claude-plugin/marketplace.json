@@ -5,15 +5,15 @@
     "url": "https://github.com/brettsschmidt"
   },
   "metadata": {
-    "description": "Official Quiet Upsell plugins for Claude Code, connecting to the Quiet Upsell MCP server for rotating email image links and AI banner generation.",
-    "version": "1.0.0"
+    "description": "Official Quiet Upsell plugins for Claude Code, connecting to the Quiet Upsell MCP server for rotating email image links, brand kits, AI banner generation, and analytics.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "quiet-upsell",
       "source": "./plugins/claude",
-      "description": "Manage Quiet Upsell rotating email image links, AI-generated banners, open analytics, and plan settings via MCP.",
-      "version": "1.0.0",
+      "description": "Manage Quiet Upsell rotating email image links, brand kits, AI-generated banners, and open analytics via MCP.",
+      "version": "1.1.0",
       "author": {
         "name": "Brett Schmidt",
         "url": "https://github.com/brettsschmidt"
@@ -27,6 +27,7 @@
         "banners",
         "marketing",
         "image-rotation",
+        "analytics",
         "mcp"
       ]
     }

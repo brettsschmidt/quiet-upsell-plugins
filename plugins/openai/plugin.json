@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "quiet-upsell",
+  "version": "1.1.0",
+  "displayName": "Quiet Upsell",
+  "description": "Create rotating email image links, on-brand AI banners, brand kits, and open analytics with Quiet Upsell.",
+  "author": {
+    "name": "Brett Schmidt",
+    "url": "https://github.com/brettsschmidt"
+  },
+  "homepage": "https://quietupsell.com/mcp",
+  "repository": "https://github.com/brettsschmidt/quiet-upsell-plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://quietupsell.com/privacy",
+  "termsOfServiceUrl": "https://quietupsell.com/terms",
+  "keywords": [
+    "email",
+    "banners",
+    "marketing",
+    "image-rotation",
+    "analytics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quiet Upsell",
+        "shortDescription": "Rotating email image banners",
+        "longDescription": "Quiet Upsell creates rotating email image links—a single image URL you paste into email signatures, newsletters, or transactional emails that serves a different on-brand banner each time an email is opened.\n\nUse this plugin to:\n- Create, rename, reorder, pause, or update sequential and random rotating image links and click destinations.\n- Add hosted HTTPS images or generate and refine on-brand AI email banners using your saved brand kit and templates.\n- Scan a business website to draft and save a brand kit (colors, fonts, tone, logo, and products).\n- Inspect link open counts, top-performing banners, and per-link analytics.\n\nQuiet Upsell never reads, composes, or sends your email; it generates image URLs and HTML snippets for you to paste into your own email client.",
+        "developerName": "Brett Schmidt",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://quietupsell.com",
+        "supportURL": "https://quietupsell.com/contact",
+        "privacyPolicyURL": "https://quietupsell.com/privacy",
+        "termsOfServiceURL": "https://quietupsell.com/terms",
+        "brandColor": "#00843D",
+        "brandColorDark": "#B8E756",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "Create a rotating email image link for my newsletter and generate 3 banner options",
+          "Show open counts and top-performing images across my Quiet Upsell links",
+          "Scan my website to draft a Quiet Upsell brand kit before creating email banners"
+        ]
+      }
+    }
+  }
+}
